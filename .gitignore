@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+.tmp-assets/
+.tmp-pages/
+.cph/
+*.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

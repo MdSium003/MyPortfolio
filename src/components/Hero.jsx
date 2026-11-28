@@ -18,7 +18,7 @@ export default function Hero({ ready }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"])
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-2%", "6%"])
   const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"])
   const heroFade = useTransform(scrollYProgress, [0, 0.9], [1, 0.25])
 
@@ -30,8 +30,8 @@ export default function Hero({ ready }) {
     const rect = event.currentTarget.getBoundingClientRect()
     const px = (event.clientX - rect.left) / rect.width - 0.5
     const py = (event.clientY - rect.top) / rect.height - 0.5
-    rotateY.set(px * 7)
-    rotateX.set(py * -7)
+    rotateY.set(px * 4.5)
+    rotateX.set(py * -4.5)
   }
 
   const resetTilt = () => {
@@ -50,7 +50,6 @@ export default function Hero({ ready }) {
         >
           <span className="label">Portfolio — 2026</span>
           <span className="label hero-meta-mid">Full-stack engineer &amp; interface designer</span>
-          <span className="label hero-meta-right">Dhaka, BD · 23.81°N 90.41°E</span>
         </motion.div>
 
         <div className="hero-grid">
@@ -115,42 +114,44 @@ export default function Hero({ ready }) {
           </div>
 
           <div className="hero-visual">
-            <motion.div
-              className="portrait-card"
-              onMouseMove={handleTilt}
-              onMouseLeave={resetTilt}
-              style={{ rotateX, rotateY, transformPerspective: 1100 }}
-              initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-              animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : {}}
-              transition={{ duration: 1.2, delay: 0.4, ease }}
+            <motion.figure
+              className="hero-portrait"
+              initial={{ opacity: 0, y: 26 }}
+              animate={ready ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.9, delay: 0.5, ease }}
             >
-              <div className="portrait-media">
-                <motion.img
-                  src={portrait}
-                  alt="Portrait of Mohammad Sium"
-                  style={{ y: imageY }}
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
-              <div className="portrait-shade" />
-              <span className="portrait-fig label">Fig. 01 — the human</span>
-              <div className="portrait-bottom">
-                <span>Mohammad Sium</span>
-                <span>Dhaka, Bangladesh</span>
-              </div>
-            </motion.div>
+              <motion.div
+                className="portrait-card"
+                onMouseMove={handleTilt}
+                onMouseLeave={resetTilt}
+                style={{ rotateX, rotateY, transformPerspective: 1100 }}
+                initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : {}}
+                transition={{ duration: 1.2, delay: 0.4, ease }}
+              >
+                <div className="portrait-media">
+                  <motion.img
+                    src={portrait}
+                    alt="Portrait of Mohammad Sium"
+                    style={{ y: imageY }}
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                </div>
+              </motion.div>
 
-            <motion.div
-              className="hero-sticker"
-              initial={{ opacity: 0, rotate: -2, y: 20 }}
-              animate={ready ? { opacity: 1, rotate: -7, y: 0 } : {}}
-              transition={{ duration: 0.9, delay: 0.95, ease }}
-            >
-              <span className="hero-sticker-small">Currently</span>
-              <span className="hero-sticker-main">open to<br />good work</span>
-              <ArrowUpRight size={18} />
-            </motion.div>
+              <figcaption className="portrait-meta">
+                <div className="portrait-meta-top">
+                  <span className="portrait-name">Mohammad Sium</span>
+                  <span className="portrait-note">Portrait / 01</span>
+                </div>
+                <a className="portrait-status" href="#contact">
+                  <span className="availability-dot" />
+                  <span>Open to good work</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </figcaption>
+            </motion.figure>
 
             <motion.div className="hero-glow" style={{ y: glowY }} aria-hidden="true" />
           </div>
